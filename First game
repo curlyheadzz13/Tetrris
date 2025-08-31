@@ -1,0 +1,74 @@
+const COLS = 10;
+
+const dropTo = getDropRow(board, current);
+const placed = { ...current, row: dropTo };
+lockAndSpawn(board, placed);
+}}
+/>
+</div>
+</div>
+
+{gameOver && (
+<div className="rounded-2xl bg-red-500/10 border border-red-500/30 p-4 text-red-200 text-sm">
+Game over. Tap <span className="font-semibold">Reset</span> to try again!
+</div>
+)}
+
+<footer className="text-xs opacity-60">
+Built with React. Single file, no external assets. Enjoy!
+</footer>
+</div>
+</div>
+);
+}
+
+function Panel({ title, children }) {
+return (
+<div className="rounded-2xl bg-slate-800/80 border border-white/10 p-3 sm:p-4 shadow">
+<div className="text-sm font-semibold mb-2 opacity-90">{title}</div>
+{children}
+</div>
+);
+}
+
+function Stat({ label, value }) {
+return (
+<div className="flex items-center justify-between">
+<span className="opacity-70">{label}</span>
+<span className="font-semibold">{value}</span>
+</div>
+);
+}
+
+function MiniGrid({ piece }) {
+const size = 4;
+const grid = Array.from({ length: size }, () => Array(size).fill(EMPTY));
+// center the next piece inside 4x4
+const shape = piece.shape;
+const rOff = Math.floor((size - shape.length) / 2);
+const cOff = Math.floor((size - shape[0].length) / 2);
+for (let r = 0; r < shape.length; r++) {
+for (let c = 0; c < shape[r].length; c++) {
+if (shape[r][c]) grid[rOff + r][cOff + c] = piece.id;
+}
+}
+return (
+<div className="inline-grid" style={{ gridTemplateColumns: `repeat(${size}, 1.1rem)`, gap: 2 }}>
+{grid.flat().map((v, i) => (
+<div key={i} className="w-4 h-4 rounded-[4px] border border-black/20" style={{ background: v ? COLORS[v] : "transparent" }} />
+))}
+</div>
+);
+}
+
+function MobileControls({ onLeft, onRight, onDown, onRotate, onDrop }) {
+return (
+<div className="grid grid-cols-3 gap-3">
+<button onClick={onLeft} className="py-3 rounded-2xl bg-slate-800 border border-white/10 shadow active:scale-95">←</button>
+<button onClick={onRotate} className="py-3 rounded-2xl bg-slate-800 border border-white/10 shadow active:scale-95">⟳</button>
+<button onClick={onRight} className="py-3 rounded-2xl bg-slate-800 border border-white/10 shadow active:scale-95">→</button>
+<button onClick={onDrop} className="col-span-2 py-3 rounded-2xl bg-emerald-600 border border-emerald-300/20 shadow active:scale-95">HARD DROP</button>
+<button onClick={onDown} className="py-3 rounded-2xl bg-slate-800 border border-white/10 shadow active:scale-95">↓</button>
+</div>
+);
+}
